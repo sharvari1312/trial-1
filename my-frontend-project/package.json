@@ -1,0 +1,12 @@
+{
+  "name": "my-frontend-project",
+  "version": "1.0.0",
+  "description": "ScholarPath AI Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {},
+  "author": "",
+  "license": "ISC"
+}

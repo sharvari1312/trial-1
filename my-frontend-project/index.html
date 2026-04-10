@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarPath AI — Scholarship Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <section id="landing-screen" class="screen active">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">🎓 Smart scholarship discovery</div>
+      <h1>Find the right <span>scholarship</span><br>for your profile</h1>
+      <p>ScholarPath helps students from every background discover eligible scholarships, organize documents, and track deadlines in one clean flow.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="app.showScreen('auth-screen'); app.setAuthTab('signup')">Create profile</button>
+        <button class="btn btn-outline-on-dark" onclick="app.showScreen('form-screen')">Preview form</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">5000+</div><div class="stat-label">Scholarships indexed</div></div>
+        <div class="stat"><div class="stat-num">96%</div><div class="stat-label">Best match accuracy</div></div>
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">AI guidance</div></div>
+      </div>
+    </section>
+
+    <!-- Feature Grid -->
+    <div class="landing-content">
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Personalized matching</h3>
+          <p>Get scholarships ranked by income, category, domicile, marks, course type, and institution details.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Clean student flow</h3>
+          <p>One guided form collects everything needed for eligibility checks without making the UI feel heavy.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Fast results</h3>
+          <p>Review amount, deadline, match score, and scholarship type in a simple card layout.</p>
+        </div>
+      </div>
+
+      <div class="section-head" id="how-it-works">
+        <div class="eyebrow">How it works</div>
+        <h2>From signup to matched scholarships</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-card"><div class="how-num">1</div><h4>Create account</h4><p>Sign up with basic details and start building your student profile.</p></div>
+        <div class="how-card"><div class="how-num">2</div><h4>Fill your profile</h4><p>Add academic, financial, category, and institution information.</p></div>
+        <div class="how-card"><div class="how-num">3</div><h4>Get AI-ranked matches</h4><p>We compare your profile with scholarship rules and score the best options.</p></div>
+        <div class="how-card"><div class="how-num">4</div><h4>Track next steps</h4><p>See deadlines, required documents, and likely-fit scholarships in one place.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auth Screen -->
+  <section id="auth-screen" class="screen auth-screen hidden">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <div class="auth-kicker">✨ Student-first design</div>
+        <h1>Your scholarship journey starts here</h1>
+        <p>Built for students who need clarity, not clutter. Create your account, complete your profile once, and get scholarship suggestions instantly.</p>
+        <div class="auth-points">
+          <div class="auth-point"><div class="auth-point-icon">🎯</div><div><strong>Relevant matches only</strong><span>Focus on scholarships you are actually likely to qualify for.</span></div></div>
+          <div class="auth-point"><div class="auth-point-icon">🔒</div><div><strong>Privacy-first flow</strong><span>Your profile details stay inside the app and are used only for matching.</span></div></div>
+          <div class="auth-point"><div class="auth-point-icon">📅</div><div><strong>Deadline visibility</strong><span>See closing dates early so you can act before opportunities are missed.</span></div></div>
+        </div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-tabs">
+          <button id="tab-signup" class="auth-tab active" onclick="app.setAuthTab('signup')">Sign up</button>
+          <button id="tab-login" class="auth-tab" onclick="app.setAuthTab('login')">Login</button>
+        </div>
+
+        <div id="signup-form" class="auth-form active">
+          <div class="auth-title">Create your account</div>
+          <div class="auth-subtitle">Start with a few details and continue to your scholarship profile.</div>
+          <button class="btn btn-google" type="button">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"> Continue with Google
+          </button>
+          <div class="auth-divider">or sign up with email</div>
+          <div class="form-grid cols-1">
+            <div class="field"><label>Full name <span class="req">*</span></label><input type="text" id="su_name" required placeholder="Eg. Priya Sharma"></div>
+            <div class="field"><label>Email address <span class="req">*</span></label><input type="email" id="su_email" required placeholder="you@example.com"></div>
+            <div class="field"><label>Phone number <span class="req">*</span></label><input type="text" id="su_phone" required inputmode="numeric" class="numeric-only" placeholder="9876543210"></div>
+            <div class="field"><label>Password <span class="req">*</span></label><input type="password" id="su_pass" required placeholder="Create a password"></div>
+          </div>
+          <div class="auth-divider">student profile ready</div>
+          <button class="btn btn-primary" onclick="app.authSubmit()">Continue to profile →</button>
+        </div>
+
+        <div id="login-form" class="auth-form">
+          <div class="auth-title">Welcome back</div>
+          <div class="auth-subtitle">Log in to continue tracking your scholarship applications.</div>
+          <button class="btn btn-google" type="button">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"> Continue with Google
+          </button>
+          <div class="auth-divider">or log in with email</div>
+          <div class="form-grid cols-1">
+            <div class="field"><label>Email address <span class="req">*</span></label><input type="email" id="li_email" required placeholder="you@example.com"></div>
+            <div class="field"><label>Password <span class="req">*</span></label><input type="password" id="li_pass" required placeholder="Enter your password"></div>
+          </div>
+          <div class="auth-divider">resume your progress</div>
+          <button class="btn btn-primary" onclick="app.authSubmit()">Login →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Screen -->
+  <section id="form-screen" class="screen hidden">
+    <div class="form-container">
+      <div class="form-card">
+        <div class="progress-header">
+          <div class="step-tabs" id="stepTabs"></div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+        </div>
+
+        <div class="step-content">
+          <!-- Step 1 -->
+          <div class="step-section active">
+            <div class="section-header">
+              <div class="section-icon">👤</div>
+              <h2>Basic student information</h2>
+              <p>Start with core personal details so the system can prepare your scholarship profile.</p>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>Full name <span class="req">*</span></label><input type="text" id="basic_name" required placeholder="Eg. Priya Sharma"></div>
+              <div class="field"><label>Date of birth <span class="req">*</span></label><input type="date" id="basic_dob" required></div>
+              <div class="field"><label>Gender <span class="req">*</span></label><select id="basic_gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Transgender</option><option>Prefer not to say</option></select></div>
+              <div class="field"><label>Nationality <span class="req">*</span></label><select id="basic_nat" required><option value="">Select nationality</option><option>Indian</option><option>NRI / OCI</option><option>Other</option></select></div>
+              <div class="field"><label>State <span class="req">*</span></label><select class="state-select" id="basic_state" required><option value="">Select state</option></select></div>
+              <div class="field"><label>City / District <span class="req">*</span></label><input type="text" id="basic_city" required placeholder="Eg. Pune"></div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-section">
+            <div class="section-header">
+              <div class="section-icon">🎓</div>
+              <h2>Academic Details</h2>
+              <p>Academic background is the most critical factor for scholarship eligibility. Please fill this in carefully.</p>
+            </div>
+            <div class="section-divider">Current education level</div>
+            <div class="pill-group" id="educationPills">
+              <div class="pill selected" data-selected="true">📚 School (10th / 12th)</div>
+              <div class="pill">🏫 Diploma / ITI</div>
+              <div class="pill">🎓 Undergraduate (UG)</div>
+              <div class="pill">📖 Postgraduate (PG)</div>
+              <div class="pill">🔬 PhD / Research</div>
+            </div>
+            <div class="section-divider">Academic profile</div>
+            <div class="form-grid">
+              <div class="field"><label>Stream <span class="req">*</span></label><select id="aca_stream" required><option value="">Select stream</option><option>Science (PCM)</option><option>Science (PCB)</option><option>Commerce</option><option>Arts / Humanities</option><option>Engineering</option><option>Medical</option><option>Law</option><option>Management</option><option>Trade</option></select></div>
+              <div class="field"><label>Specific course / degree</label><input type="text" id="aca_course" placeholder="Eg. Mechanical Diploma"></div>
+              <div class="field"><label>Current year <span class="req">*</span></label>
+                <select id="aca_current_year" required>
+                  <option value="">Select year</option><option>10th</option><option>12th</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option>
+                </select>
+              </div>
+              <div class="field"><label id="lbl_aca_college">College / University</label><input type="text" id="aca_college" placeholder="Eg. Pune University"></div>
+            </div>
+            <div class="section-divider">Marks and scores</div>
+            <div class="form-grid cols-3">
+              <div class="field"><label>Current CGPA / % <span class="req">*</span></label><input type="number" id="aca_cgpa" required placeholder="Eg. 8.4"></div>
+              <div class="field"><label>12th marks (%)</label><input type="number" id="aca_12th" placeholder="Eg. 88"></div>
+              <div class="field"><label>10th marks (%)</label><input type="number" id="aca_10th" placeholder="Eg. 92"></div>
+              
+              <div class="field hidden" id="wrap_aca_ug"><label>UG Marks (%) <span class="req">*</span></label><input type="number" id="aca_ug" placeholder="Eg. 75"></div>
+              <div class="field hidden" id="wrap_aca_pg"><label>PG Marks (%) <span class="req">*</span></label><input type="number" id="aca_pg" placeholder="Eg. 80"></div>
+              <div class="field hidden" id="wrap_aca_pub"><label>Research Publications</label><input type="number" id="aca_pub" placeholder="Eg. 2"></div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-section">
+            <div class="section-header">
+              <div class="section-icon">💰</div>
+              <h2>Financial background</h2>
+              <p>Income information helps rank scholarships with fee waivers, stipends, and income-based support.</p>
+            </div>
+            <div class="section-divider">Family annual income category</div>
+            <div class="pill-group" id="incomePills">
+              <div class="pill selected" data-selected="true">Up to ₹1L</div>
+              <div class="pill">₹1L – ₹2.5L</div>
+              <div class="pill">₹2.5L – ₹5L</div>
+              <div class="pill">₹5L – ₹8L</div>
+              <div class="pill">Above ₹8L</div>
+            </div>
+            <div class="section-divider">Income details</div>
+            <div class="form-grid">
+              <div class="field"><label>Annual household income (exact) <span class="req">*</span></label><input type="number" id="fin_income" required placeholder="Eg. 180000"></div>
+              <div class="field"><label>Income certificate available? <span class="req">*</span></label><select id="fin_cert" required><option value="">Select option</option><option>Yes</option><option>No</option><option>Applying soon</option></select></div>
+            </div>
+            <div class="section-divider">Documents available <span class="req">*</span></div>
+            <div class="check-cards">
+              <div class="check-card selected"><div class="check-icon"></div><div><div class="check-card-text">Income Certificate</div><div class="check-card-sub">Issued by district authority</div></div></div>
+              <div class="check-card"><div class="check-icon"></div><div><div class="check-card-text">Ration Card</div><div class="check-card-sub">BPL / APL card</div></div></div>
+              <div class="check-card"><div class="check-icon"></div><div><div class="check-card-text">Bank Statements</div><div class="check-card-sub">Last 6 months</div></div></div>
+              <div class="check-card"><div class="check-icon"></div><div><div class="check-card-text">ITR / Form 16</div><div class="check-card-sub">Income proof backup</div></div></div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-section">
+            <div class="section-header">
+              <div class="section-icon">🪪</div>
+              <h2>Category and reservation details</h2>
+              <p>These details are used only for scholarship matching and never shown publicly.</p>
+            </div>
+            <div class="section-divider">Caste / reservation category <span class="req">*</span></div>
+            <div class="cat-grid" id="categoryGrid">
+              <div class="cat-item selected" data-selected="true"><div class="cat-icon">🌐</div><div class="cat-label">General</div></div>
+              <div class="cat-item"><div class="cat-icon">📘</div><div class="cat-label">OBC</div></div>
+              <div class="cat-item"><div class="cat-icon">🟣</div><div class="cat-label">SC</div></div>
+              <div class="cat-item"><div class="cat-icon">🟢</div><div class="cat-label">ST</div></div>
+              <div class="cat-item"><div class="cat-icon">💠</div><div class="cat-label">EWS</div></div>
+            </div>
+            <div class="section-divider">Special status (Optional)</div>
+            <div class="check-cards">
+              <div class="check-card"><div class="check-icon"></div><div><div class="check-card-text">Minority Community</div><div class="check-card-sub">Muslim, Christian, Sikh, etc.</div></div></div>
+              <div class="check-card"><div class="check-icon"></div><div><div class="check-card-text">Person with Disability</div><div class="check-card-sub">PwD certificate required</div></div></div>
+              <div class="check-card"><div class="check-icon"></div><div><div class="check-card-text">Single Parent / Orphan</div><div class="check-card-sub">May unlock targeted support</div></div></div>
+              <div class="check-card"><div class="check-icon"></div><div><div class="check-card-text">Transgender</div><div class="check-card-sub">Inclusive scholarship programs</div></div></div>
+            </div>
+            <div class="info-block">🔒 <span><strong>Privacy note:</strong> Category information is used only to show relevant scholarships and support eligibility ranking.</span></div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="step-section">
+            <div class="section-header">
+              <div class="section-icon">🏫</div>
+              <h2>Location and institution info</h2>
+              <p>Many scholarships depend on state domicile, institution type, and tuition burden.</p>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>State of domicile <span class="req">*</span></label><select class="state-select" id="inst_domicile" required><option value="">Select domicile state</option></select></div>
+              <div class="field"><label>Study state <span class="req">*</span></label><select class="state-select" id="inst_study_state" required><option value="">Select study state</option></select></div>
+              <div class="field full"><label>Name of college / school / institution <span class="req">*</span></label><input type="text" id="inst_name" required placeholder="Eg. Government Polytechnic, Pune"></div>
+              <div class="field"><label>Institution type <span class="req">*</span></label><select id="inst_type" required><option value="">Select type</option><option>Government</option><option>Government-Aided</option><option>Private</option><option>Autonomous</option><option>Central University</option><option>IIT / NIT / AIIMS</option></select></div>
+              <div class="field"><label>Annual tuition fees <span class="req">*</span></label><input type="number" id="inst_fee" required placeholder="Eg. 45000"></div>
+              <div class="field"><label>Hostel / accommodation fees <span class="req">*</span></label><input type="number" id="inst_hostel" required placeholder="Eg. 30000"></div>
+              <div class="field"><label>Other yearly expenses <span class="req">*</span></label><input type="number" id="inst_other" required placeholder="Eg. 10000"></div>
+              <div class="field"><label>JEE Main percentile <span class="req">*</span></label><input type="number" id="inst_jee" required placeholder="Eg. 95"></div>
+              <div class="field"><label>NEET score <span class="req">*</span></label><input type="number" id="inst_neet" required placeholder="Eg. 650"></div>
+              <div class="field"><label>Score / Rank <span class="req">*</span></label><input type="number" id="inst_rank" required placeholder="Eg. 14500"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn btn-ghost" id="prevBtn" onclick="app.changeStep(-1)">← Back</button>
+          <div class="step-indicator" id="stepIndicator">Step 1 of 5</div>
+          <button class="btn btn-primary" id="nextBtn" onclick="app.changeStep(1)">Continue →</button>
+          <button class="btn btn-submit hidden" id="submitBtn" onclick="app.showResults()">Find scholarships ✨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results inside Form Screen context -->
+    <div id="results-screen" class="results-screen">
+      <div class="results-hero">
+        <div class="results-count">12</div>
+        <h2>Your matched scholarships</h2>
+        <p>Based on your profile, these are the scholarships with the strongest eligibility fit.</p>
+      </div>
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="results-grid" id="resultsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Chat Widget -->
+  <button id="chat-toggle" onclick="app.toggleChat()">💬<span class="chat-badge">AI</span></button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">ScholarPath Assistant</div>
+        <div class="chat-header-status"><span class="status-dot"></span>Online now</div>
+      </div>
+      <button class="chat-close" onclick="app.toggleChat()">×</button>
+    </div>
+    <div class="chat-quick-prompts">
+      <button class="quick-btn" onclick="app.quickAsk('Which scholarships fit low income students?')">Low income</button>
+      <button class="quick-btn" onclick="app.quickAsk('What documents should I keep ready?')">Documents</button>
+      <button class="quick-btn" onclick="app.quickAsk('How do match scores work?')">Match score</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot"><div class="msg-avatar">🤖</div><div class="msg-bubble">Hi! I can help explain scholarships, documents, deadlines, or how this form works.</div></div>
+    </div>
+    <div class="chat-input-area">
+      <textarea id="chatInput" rows="1" placeholder="Ask about scholarships..."></textarea>
+      <button id="sendBtn" onclick="app.sendChat()">➤</button>
+    </div>
+    <div class="chat-powered">Demo assistant inside single HTML</div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
